@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Item</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Editar Item</h1>
+    <form th:action="@{/itens/atualizar/{id}(id=${item.id})}" th:object="${item}" method="post">
+        <div>
+            <input type="hidden" th:field="*{id}">
+        </div>
+        <div>
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" th:field="*{nome}" required>
+        </div>
+        <div>
+            <label for="preco">Preço:</label>
+            <input type="number" id="preco" th:field="*{preco}" step="0.01" required>
+        </div>
+        <div>
+            <label for="descricao">Descrição:</label>
+            <textarea id="descricao" th:field="*{descricao}"></textarea>
+        </div>
+        <button type="submit">Atualizar Item</button>
+    </form>
+    <p><a href="/itens">Voltar</a></p>
+</div>
+</body>
+</html>
